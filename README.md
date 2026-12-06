@@ -1,5 +1,15 @@
 ## 雷神黑苹果套件
 
+## OpenCore 1.0.8 配置升级记录
+
+- 本次分支：`update/opencore-1.0.8-tahoe-26.7.3`。本仓库是热补丁与驱动套件，不是可直接拷入 EFI 分区的完整引导目录；`Configs/OC/config.plist` 仍为配置模板。
+- 配置模板已按 OpenCore 1.0.8 补齐字段、转换旧驱动条目、补充 OpenRuntime 并修正 UIScale、PlayChime 等类型问题；`ocvalidate` 结果为 `No issues found.`
+- 根目录 `Kexts` 中的 Lilu、VirtualSMC 系列、WhateverGreen、AppleALC、NVMeFix、USBInjectAll 已更新至本次统一版本；机型专用 Voodoo、Realtek、Sinetek 等驱动按原配置保留。
+- 模板仍引用分类目录中的热补丁和驱动，未把这些相对路径强行改成新建的完整 EFI；路径差异是原仓库设计，不是本次升级引入。
+- 原配置备份：`Backup/EFI-master-00e5b356ff51.zip`，SHA-256 `ff1c8e407821f8a1c59a834b26e7ede2ee8bc7e666a3686f394c4df469e0cddb`。
+- 模板配置 SHA-256：`1ec5d26a0d589343763635e928ef34edcd99b4f7e6d2389312bd895165b99258`。
+- 目标系统写作 macOS Tahoe 26.7.3，但没有在实机上验证；不同雷神机型仍需按 DSDT 定制热补丁。
+
 本仓库是针对雷神本子的特点整理出的一套方法，欢迎`PR`
 
 #### 热补丁
